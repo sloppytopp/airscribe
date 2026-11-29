@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'">
+<title>AirScribe</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <div><h1>AirScribe</h1><p>Open it. Decode it. Print it.</p></div>
+  </div>
+  <nav>
+    <button id="openBtn" class="primary">Open recording</button>
+    <button id="recordBtn">Record from dongle</button>
+  </nav>
+</header>
+<div id="progress" class="progress" hidden><div id="bar"></div><span id="stage"></span></div>
+<p id="error" class="error" role="alert" hidden></p>
+<p id="law" class="law" hidden>Laws about receiving and sharing radio messages differ between countries. Check yours.
+  <button id="lawOk" class="small">Got it</button></p>
+
+<section id="welcome" class="welcome">
+  <h2>What did your radio hear?</h2>
+  <p>Open a recording, or record a new one from your dongle. AirScribe fills in the settings it can,
+     finds the signals and turns them into sound, pictures, messages and readings.</p>
+  <ul>
+    <li>Raw IQ: .cu8 .cs8 .cs16 .cf32</li><li>IQ WAV</li><li>SigMF</li><li>GQRX and SDR# files</li>
+  </ul>
+</section>
+
+<main id="work" hidden>
+  <aside>
+    <div class="panel">
+      <h3>Recording</h3>
+      <p id="fileName" class="file"></p>
+      <p id="length" class="dim"></p>
+      <label>Sample rate, million per second <span id="rateFrom" class="tag"></span>
+        <input id="rate" type="number" step="any" min="0"></label>
+      <label>Centre frequency, MHz <span id="freqFrom" class="tag"></span>
+        <input id="freq" type="number" step="any" placeholder="not known"></label>
+      <label>Sample format <span id="fmtFrom" class="tag"></span>
+        <select id="fmt"><option>cu8</option><option>cs8</option><option>cs16</option><option>cf32</option></select></label>
+      <p id="guessWarn" class="warn" hidden>The sample rate is a guess. Check it before you trust the results.</p>
+      <ul id="notes" class="dim"></ul>
+      <button id="applyBtn" hidden>Apply these settings</button>
+    </div>
+    <div class="panel">
+      <h3>Decode</h3>
+      <div id="decoders"></div>
+      <label>Listen as
+        <select id="audioMode">
+          <option value="auto">Automatic</option><option value="wfm">Broadcast FM</option>
+          <option value="nfm">Narrow FM</option><option value="am">AM</option>
+          <option value="usb">Upper sideband</option><option value="lsb">Lower sideband</option>
+        </select></label>
+      <label>FM broadcast tone setting
+        <select id="deemph">
+          <option value="75">75 µs (Americas, Korea)</option><option value="50">50 µs (most other places)</option>
+        </select></label>
+      <button id="decodeBtn" class="primary big">Decode</button>
+    </div>
+  </aside>
+  <div class="content">
+    <div class="panel">
+      <h3>The airwaves</h3>
+      <div id="fall" class="fall"><img id="fallImg" alt="Waterfall: frequency across, time downwards" draggable="false">
+        <div id="boxes"></div></div>
+      <div id="axis" class="axis"></div>
+      <p class="dim">Frequency runs left to right, time downwards. Drag across the picture to box a signal yourself.</p>
+      <div id="manual"></div>
+      <div class="scroll"><table id="signals"></table></div>
+    </div>
+    <div id="resultsPanel" class="panel" hidden>
+      <div class="row"><h3>Results</h3><a id="reportLink" class="button primary">Save report</a></div>
+      <div id="results"></div>
+      <h4>What was tried</h4>
+      <div class="scroll"><table id="tried"></table></div>
+      <p id="folder" class="dim"></p>
+    </div>
+  </div>
+</main>
+
+<dialog id="browser">
+  <div class="row"><h3>Open a recording</h3><button class="small close">Close</button></div>
+  <form id="pathForm" class="row"><input id="path" aria-label="Folder or file path" spellcheck="false"><button>Go</button></form>
+  <p id="browseError" class="error" hidden></p>
+  <div id="listing" class="listing"></div>
+</dialog>
+
+<dialog id="recorder">
+  <div class="row"><h3>Record from dongle</h3><button class="small close">Close</button></div>
+  <form id="recordForm">
+    <label>Preset <select id="preset"></select></label>
+    <div class="two">
+      <label>Frequency, MHz <input id="rFreq" type="number" step="any" required></label>
+      <label>Seconds <input id="rSeconds" type="number" min="1" max="600" required></label>
+      <label>Sample rate, million per second <input id="rRate" type="number" step="any" required></label>
+      <label>Gain (auto, or 0 to 50) <input id="rGain" value="auto"></label>
+    </div>
+    <label class="check"><input id="rOffset" type="checkbox" checked>
+      <span>Tune slightly to the side, away from the dongle's centre spike</span></label>
+    <p class="dim">Close other radio programs first. For aircraft, pictures and packets you need an antenna
+       suited to that band, and something has to transmit while you record.</p>
+    <button class="primary big">Start recording</button>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>
