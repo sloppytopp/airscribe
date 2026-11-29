@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="306 208 348 320" role="img" aria-label="AirScribe">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1f7"/><stop offset=".55" stop-color="#9aa0ae"/><stop offset="1" stop-color="#6b7080"/>
+    </linearGradient>
+    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="525">
+      <stop offset="0" stop-color="#d3d7e0"/><stop offset="1" stop-color="#686d7a"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#steel)">
+    <path stroke="#b9bfcc" stroke-width="9" d="M365.3 347.7 A61 61 0 1 1 460.3 281.2 M461.7 311.7 A61 61 0 0 1 439.6 347.1"/>
+    <path stroke="#c8cdd9" stroke-width="8" d="M379.2 328.2 A37 37 0 1 1 437.2 287.6 M437.9 308 A37 37 0 0 1 424.8 328.2"/>
+  </g>
+  <circle cx="402.5" cy="299" r="15" fill="url(#silver)"/>
+  <path fill="none" stroke="#d5d9e3" stroke-width="7.5" stroke-linejoin="miter" stroke-miterlimit="12"
+        d="M421 298 H465 L482 254 L500 340 L520 222 L539 324 L549 297 H623"/>
+  <circle cx="635" cy="297" r="11" fill="none" stroke="#d5d9e3" stroke-width="6"/>
+  <path fill="url(#steel)" d="M351 420 L314 522 H350 L401 483 L452 522 H488 L451 420 H436 L449 456 L416 481 L401 469 L386 481 L353 456 L366 420 Z M358 470 L344 509 L376 487 Z M444 470 L426 487 L458 509 Z"/>
+  <path fill="none" stroke="url(#steel)" stroke-width="17" d="M431 367 C424 348 374 348 374 368 C374 390 430 380 430 405 C430 428 376 428 370 406"/>
+</svg>

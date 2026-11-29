@@ -1,8 +1,28 @@
+<p align="center">
+  <img src="docs/logo.jpg" alt="AirScribe, RTL-SDR decoder" width="100%">
+</p>
+
 # AirScribe
 
 Open or record RTL-SDR IQ data, press **Decode**, get one report.
 
+## Status
+
+A first release. On a real RTL-SDR it has received aircraft positions, weather
+sensors and broadcast FM. APRS and SSTV have so far been tested only with
+generated recordings. Linux only.
+
+## Get it
+
+```bash
+git clone https://github.com/sloppytopp/airscribe.git
+```
+
 ## Start
+
+```bash
+cd airscribe
+```
 
 ```bash
 ./airscribe.sh
@@ -16,6 +36,17 @@ From the command line:
 ```bash
 ./airscribe.sh decode myfile.sigmf-meta --out results
 ```
+
+## AirScribe-XR (coming soon)
+
+AirScribe decodes what you record while you are there. **AirScribe-XR**, the
+paid version in the works, keeps listening while you are away:
+
+- takes turns between bands on a schedule with one dongle
+- keeps a history and marks what is new
+- gives you one summary of everything heard
+
+It is not on sale yet. Watch this repository for news.
 
 ## Needs
 
@@ -59,5 +90,14 @@ station text and stereo, Morse, weather-satellite pictures.
 ```bash
 python3 -m unittest discover -s tests -t .
 ```
+
+
+## License
+
+Copyright (C) 2026 Ryan Davis
+
+AirScribe is free software under the GNU General Public License, version 3. See
+[LICENSE](LICENSE). It comes with no warranty. It runs `rtl_433` and `rtl_sdr`,
+which are separate programs with their own licenses.
 
 Laws on receiving and sharing radio messages differ between countries.

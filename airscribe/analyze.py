@@ -75,7 +75,7 @@ def spectra(rec, progress=None):
 
 def _colour(db, floor):
     stops = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
-    colours = np.array([[6, 10, 26], [24, 50, 120], [0, 150, 170], [250, 190, 50], [255, 250, 235]])
+    colours = np.array([[8, 7, 10], [66, 10, 24], [190, 20, 38], [255, 120, 80], [245, 246, 250]])
     v = np.clip((db - floor + 4) / 48, 0, 1)
     return np.stack([np.interp(v, stops, colours[:, c]) for c in range(3)], axis=2).astype(np.uint8)
 

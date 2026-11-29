@@ -19,7 +19,7 @@ from .iqsource import open_recording, RecordingError, ALL_EXTENSIONS
 
 WEB = os.path.join(os.path.dirname(__file__), "web")
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
-          "/style.css": ("style.css", "text/css")}
+          "/style.css": ("style.css", "text/css"), "/logo.svg": ("logo.svg", "image/svg+xml")}
 TYPES = {".wav": "audio/wav", ".png": "image/png", ".json": "application/json",
          ".html": "text/html; charset=utf-8", ".txt": "text/plain; charset=utf-8"}
 

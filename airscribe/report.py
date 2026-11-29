@@ -11,18 +11,20 @@ from scipy import signal as sps
 CLIP_SECONDS = 60
 
 CSS = """
-:root{--ink:#14202b;--dim:#5b6b7a;--line:#d8e0e7;--bg:#fff;--card:#f5f8fa;--accent:#00788a}
+:root{--ink:#17171b;--dim:#62636e;--line:#dcdde3;--bg:#fff;--card:#f6f6f8;--accent:#c00f24}
 body{font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);max-width:980px;margin:0 auto;padding:24px 16px}
-h1{margin:0;font-size:28px}h2{font-size:18px;margin:32px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:4px}
+.brand{display:flex;gap:16px;align-items:center;background:#0b0b0d;border-radius:12px;padding:16px 20px;margin-bottom:8px}
+.brand img{height:64px}h1{margin:0;font-size:30px;font-weight:900;color:#e9ebf0;font-family:Lato,system-ui,sans-serif}
+.brand p{margin:0;color:#ff4650;font-weight:700;font-size:12px;letter-spacing:4px;text-transform:uppercase}h2{font-size:18px;margin:32px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:4px}
 h3{margin:0 0 6px;font-size:16px}.dim{color:var(--dim)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
 .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 9px;margin-left:8px;text-transform:uppercase}
-.decoded{background:#d6f5df;color:#136330}.partial{background:#ffedc2;color:#7a5200}.audio{background:#dcebff;color:#1b4f91}
+.decoded{background:#d6f5df;color:#136330}.partial{background:#ffedc2;color:#7a5200}.audio{background:#e6e7ec;color:#3a3c47}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
 td,th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
-.fall{position:relative;border-radius:8px;overflow:hidden;background:#060a1a}.fall img{width:100%;height:300px;display:block}
-.box{position:absolute;top:0;bottom:0;border:1px solid #ffd35a;box-sizing:border-box;min-width:3px}
-.box span{position:absolute;top:2px;left:2px;background:#ffd35a;color:#111;font-size:11px;padding:0 4px;border-radius:3px}
+.fall{position:relative;border-radius:8px;overflow:hidden;background:#08070a}.fall img{width:100%;height:300px;display:block}
+.box{position:absolute;top:0;bottom:0;border:1px solid #d5d9e3;box-sizing:border-box;min-width:3px}
+.box span{position:absolute;top:2px;left:2px;background:#d5d9e3;color:#111;font-size:11px;padding:0 4px;border-radius:3px}
 audio{width:100%}.picture{max-width:640px;width:100%;image-rendering:pixelated;border-radius:6px}
 .printonly{display:none}
 @media print{body{max-width:none;padding:0}.card,tr{break-inside:avoid}audio{display:none}.printonly{display:block}
@@ -32,6 +34,11 @@ audio{width:100%}.picture{max-width:640px;width:100%;image-rendering:pixelated;b
 
 def _data(mime, raw):
     return f"data:{mime};base64,{base64.b64encode(raw).decode()}"
+
+
+def logo():
+    with open(os.path.join(os.path.dirname(__file__), "web", "logo.svg"), "rb") as f:
+        return _data("image/svg+xml", f.read())
 
 
 def _clip(path):
@@ -71,7 +78,8 @@ def write_report(session, outdir):
          "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; "
          "img-src data:; media-src data:\">",
          f"<title>AirScribe report: {escape(rec['name'])}</title><style>{CSS}</style></head><body>",
-         "<h1>AirScribe report</h1>",
+         f"<div class='brand'><img src='{logo()}' alt=''><div><h1>AirScribe report</h1>"
+         "<p>RTL-SDR Decoder</p></div></div>",
          f"<div class='dim'>{escape(rec['name'])} &middot; made {escape(session['created'])}</div>"]
     centre = "not known" if rec["center_freq"] is None else f"{rec['center_freq'] / 1e6:.4f} MHz"
     rows = [["Centre frequency", centre, rec["sources"].get("center_freq", "")],
