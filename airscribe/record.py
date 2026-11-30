@@ -15,6 +15,7 @@ PRESETS = [
     {"name": "APRS Americas, 144.39 MHz", "freq": 144.39e6, "rate": 1_024_000, "seconds": 120, "offset": True},
     {"name": "APRS Europe, 144.80 MHz", "freq": 144.80e6, "rate": 1_024_000, "seconds": 120, "offset": True},
     {"name": "Space station, 145.80 MHz", "freq": 145.80e6, "rate": 1_024_000, "seconds": 300, "offset": True},
+    {"name": "Weather radio, 162.4 to 162.55 MHz", "freq": 162.475e6, "rate": 1_024_000, "seconds": 60, "offset": True},
     {"name": "Air band voice, 121.5 MHz", "freq": 121.5e6, "rate": 1_024_000, "seconds": 60, "offset": True},
 ]
 

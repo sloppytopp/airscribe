@@ -6,11 +6,22 @@
 
 Open or record RTL-SDR IQ data, press **Decode**, get one report.
 
-## Status
+## Results on real hardware
 
-A first release. On a real RTL-SDR it has received aircraft positions, weather
-sensors and broadcast FM. APRS and SSTV have so far been tested only with
-generated recordings. Linux only.
+One RTL-SDR dongle (Realtek RTL2838), 29 November 2026. One place, one day:
+yours will differ.
+
+| What | Result |
+|---|---|
+| Aircraft (ADS-B) | **94 different aircraft**, 61 with positions, from about 6 minutes of 1090 MHz recording spread over an hour* |
+| Weather sensor (433.92 MHz) | an Acurite 3-in-1 station heard in all 13 one-minute recordings of that hour* |
+| FM broadcast | station audio |
+| APRS packets | none heard yet; tested only with generated signals |
+| SSTV pictures | tested only with generated signals |
+| Weather and emergency alerts | tested only with a generated signal |
+
+\* Measured with scheduled recordings made by AirScribe-XR, which uses the same
+decoders. This is a first release. Linux only.
 
 ## Get it
 
@@ -31,7 +42,24 @@ cd airscribe
 Your browser opens. If it does not, open the address printed in the terminal.
 Results and recordings are saved in `~/AirScribe/`.
 
-From the command line:
+## Try it without a dongle
+
+```bash
+./airscribe.sh --demo
+```
+
+It generates a few signals, decodes them and opens the reports. Everything in
+the demo is marked as generated.
+
+## From the command line
+
+Record a frequency and get a report in one step:
+
+```bash
+./airscribe.sh scan 433.92M --seconds 60
+```
+
+Decode a recording you already have:
 
 ```bash
 ./airscribe.sh decode myfile.sigmf-meta --out results
@@ -80,10 +108,17 @@ At the dongle's full rate (2.4 million samples per second), aircraft decoding is
 quicker than real time. Searching many narrow signals for packets and pictures
 can take two to three times the length of the recording.
 
+## Plugins
+
+More decoders can be added as folders; see [docs/plugins.md](docs/plugins.md).
+One is included: weather and emergency alerts on 162.400 to 162.550 MHz, which
+needs `multimon-ng`.
+
 ## Not yet
 
-Continuous live listening, digital TV, encrypted signals, AIS, pagers, FM
-station text and stereo, Morse, weather-satellite pictures.
+Live listening, digital TV, encrypted signals, AIS, pagers, FM station text and
+stereo, Morse, weather satellite pictures. See the [roadmap](ROADMAP.md) and
+[how to contribute](CONTRIBUTING.md).
 
 ## Tests
 

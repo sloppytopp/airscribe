@@ -1,0 +1,18 @@
+{
+  "key": "weather_alerts",
+  "label": "Weather and emergency alerts",
+  "hint": "Spoken-weather channels also send coded warnings",
+  "program": "multimon-ng",
+  "install": "sudo apt install multimon-ng",
+  "input": "fm-audio",
+  "rate": 22050,
+  "format": "raw",
+  "channel_width": 15000,
+  "frequencies": [[162400000, 162550000]],
+  "command": ["-q", "-t", "raw", "-a", "EAS", "{input}"],
+  "output": {
+    "lines": [
+      {"match": "^EAS: ZCZC-(?P<sender>[A-Z]{3})-(?P<event>[A-Z]{3})-(?P<areas>[0-9-]+)\\+(?P<valid>[0-9]{4})-(?P<issued>[0-9]{7})-(?P<station>[^-]+)-"}
+    ]
+  }
+}
